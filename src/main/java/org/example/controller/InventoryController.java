@@ -4,6 +4,7 @@ import org.example.response.EventInventoryResponse;
 import org.example.response.VenueInventoryResponse;
 import org.example.service.InventoryService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,5 +33,12 @@ public class InventoryController {
     @GetMapping("/inventory/event/{eventId}")
     public @ResponseBody EventInventoryResponse inventoryResponse(@PathVariable("eventId") Long eventId) {
         return inventoryService.getEventInventory(eventId);
+    }
+
+    @PutMapping("/inventory/event/{eventId}/capacity/{capacity}")
+    public ResponseEntity<Void> updateEventCapacity(@PathVariable("eventId") Long eventId,
+                                                    @PathVariable("capacity") Long ticketsBooked) {
+        inventoryService.updateEventCapacity(eventId, ticketsBooked);
+        return ResponseEntity.ok().build();
     }
 }

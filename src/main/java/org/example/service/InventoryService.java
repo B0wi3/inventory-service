@@ -1,5 +1,6 @@
 package org.example.service;
 
+import lombok.extern.slf4j.Slf4j;
 import org.example.model.Event;
 import org.example.model.Venue;
 import org.example.repository.EventRepository;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class InventoryService {
 
@@ -54,5 +56,11 @@ public class InventoryService {
                 .ticketPrice(event.getTicketPrice())
                 .eventId(event.getId())
                 .build();
+    }
+
+    public void updateEventCapacity(Long eventId, Long ticketsBooked) {
+        final Event event = eventRepository.findById(eventId).orElse(null);
+        eventRepository.saveAndFlush(event);
+        log.info("Updated event capacity for event id: {} with {} tickets remaining.", event.getId(), event.getLeftCapacity());
     }
 }
