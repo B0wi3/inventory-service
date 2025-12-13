@@ -60,6 +60,7 @@ public class InventoryService {
 
     public void updateEventCapacity(Long eventId, Long ticketsBooked) {
         final Event event = eventRepository.findById(eventId).orElse(null);
+        event.setLeftCapacity(event.getLeftCapacity() - ticketsBooked);
         eventRepository.saveAndFlush(event);
         log.info("Updated event capacity for event id: {} with {} tickets remaining.", event.getId(), event.getLeftCapacity());
     }
