@@ -36,3 +36,19 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Docker / volumes
+volume-data/
+**/volume-data/
+
+# MySQL
+*.sock
+*.pid
+*.log
+ib_*
+binlog.*
+auto.cnf
+
+# OS
+.DS_Store
+Thumbs.db
