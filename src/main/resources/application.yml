@@ -19,3 +19,11 @@ server:
 logging:
   level:
     root: DEBUG
+
+#OpenAPI
+springdoc:
+  swagger-ui:
+    path: '/swagger-ui.html'
+
+  api-docs:
+    path: '/v3/api-docs'
